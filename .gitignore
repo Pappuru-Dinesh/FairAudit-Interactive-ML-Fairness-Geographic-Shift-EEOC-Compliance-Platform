@@ -1,0 +1,17 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Raw Census microdata downloads (regenerated via scripts/01_fetch_acs_data.py)
+data/raw/
+*.csv.gz
+*.parquet
+
+# Pytest cache
+.pytest_cache/

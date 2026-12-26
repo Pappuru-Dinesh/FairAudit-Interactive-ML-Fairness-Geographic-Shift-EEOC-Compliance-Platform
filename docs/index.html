@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("fairaudit-color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>FairAudit — ML Fairness, Distribution Shift &amp; EEOC Compliance Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">FA</div>
+        <div>
+          <p class="brand-title">FairAudit</p>
+          <p class="brand-sub">ML Fairness, Geographic Shift &amp; NYC Local Law 144 Auditing Platform</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-tag" id="header-dataset-pill">U.S. Census 2018 ACS PUMS • IL &amp; NY</span>
+        <a class="btn" href="https://github.com/Pappuru-Dinesh/FairAudit-Interactive-ML-Fairness-Geographic-Shift-EEOC-Compliance-Platform" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub Repo</a>
+        <button type="button" class="btn" id="open-methodology-btn">Methodology &amp; Statute</button>
+        <button type="button" class="btn" id="theme-toggle-btn" aria-label="Toggle color theme">
+          <span id="theme-toggle-label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <div>
+          <h1 id="hero-title">Auditing Algorithmic Bias &amp; Distribution Shift in Employment Screening Models</h1>
+          <p class="hero-desc" id="hero-summary">
+            Loading verified U.S. Census Bureau ACS PUMS audit payload...
+          </p>
+        </div>
+        <span class="badge badge-info">Zero-Leakage ML • 100% Real Census Data</span>
+      </div>
+      <div class="hero-kpis" id="hero-kpis" aria-live="polite"></div>
+    </section>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-nav" role="tablist" aria-label="FairAudit analysis views">
+        <button type="button" role="tab" id="tab-threshold" aria-selected="true" tabindex="0">1. Threshold &amp; EEOC Lab</button>
+        <button type="button" role="tab" id="tab-benchmark" aria-selected="false" tabindex="-1">2. Model &amp; Mitigation Benchmark</button>
+        <button type="button" role="tab" id="tab-shift" aria-selected="false" tabindex="-1">3. Geographic Shift (IL → NY)</button>
+        <button type="button" role="tab" id="tab-proxy" aria-selected="false" tabindex="-1">4. Proxy Drivers &amp; Calibration</button>
+        <button type="button" role="tab" id="tab-custom" aria-selected="false" tabindex="-1">5. Live Custom CSV Audit Lab</button>
+      </div>
+
+      <!-- TAB 1: Threshold & EEOC Lab -->
+      <section role="tabpanel" id="panel-threshold" aria-labelledby="tab-threshold">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Interactive Decision-Threshold &amp; EEOC Four-Fifths Explorer</h2>
+                <p class="card-subtitle">
+                  Scrub the classification threshold across real held-out Census test predictions to inspect accuracy–fairness trade-offs in real time.
+                </p>
+              </div>
+              <div id="lab-compliance-badge"></div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-group">
+                <label for="lab-model-select">Trained Model (Unaware of Sex &amp; Race)</label>
+                <select id="lab-model-select">
+                  <option value="hgb">HistGradientBoosting (Standard)</option>
+                  <option value="hgb_reweighed">HistGradientBoosting + Reweighing (Pre-Proc)</option>
+                  <option value="logreg">Logistic Regression (L2 Linear Baseline)</option>
+                  <option value="rf">Random Forest (Regularized)</option>
+                  <option value="mlp">Neural Network (MLP)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="lab-cohort-select">Evaluation Cohort</label>
+                <select id="lab-cohort-select">
+                  <option value="il_test">Illinois Held-Out Test (In-Distribution, N = 10,053)</option>
+                  <option value="ny_ood">New York ACS (Geographic Shift OOD, N = 103,021)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="lab-axis-select">NYC Local Law 144 Audit Axis</label>
+                <select id="lab-axis-select">
+                  <option value="race">Race / Ethnicity</option>
+                  <option value="sex">Sex</option>
+                  <option value="intersectional">Intersectional (Sex × Race)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-header">
+                <div>
+                  <label for="lab-threshold-slider"><strong>Decision Threshold (t)</strong></label>
+                  <span class="threshold-readout" id="lab-threshold-value">0.50</span>
+                </div>
+                <div class="preset-row">
+                  <button type="button" class="btn btn-sm" id="preset-default">Default (0.50)</button>
+                  <button type="button" class="btn btn-sm" id="preset-maxf1">Max F1-Score</button>
+                  <button type="button" class="btn btn-sm" id="preset-eeoc">Best EEOC Ratio</button>
+                </div>
+              </div>
+              <input type="range" id="lab-threshold-slider" min="0.10" max="0.90" step="0.02" value="0.50" aria-label="Decision threshold">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Threshold Dynamics: Utility vs. EEOC Impact Ratio</h2>
+                  <p class="card-subtitle">Real metrics swept from t = 0.10 to t = 0.90; dashed red line marks the statutory 0.80 EEOC Four-Fifths cutoff.</p>
+                </div>
+              </div>
+              <div class="chart-box" id="lab-sweep-chart"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>Overall F1-Score</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Min Impact Ratio (Selected Axis)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Equal Opportunity (TPR) Gap</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--crimson)"></span>EEOC 0.80 Threshold</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Operating Point Snapshot &amp; Confusion Matrix</h2>
+                  <p class="card-subtitle" id="lab-snapshot-subtitle">Overall performance and fairness gaps at current threshold.</p>
+                </div>
+              </div>
+              <div class="mini-stats" id="lab-mini-stats"></div>
+              <div class="cm-grid" id="lab-confusion-matrix"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>NYC Local Law 144 Statutory Subgroup Audit Table</h2>
+                <p class="card-subtitle" id="lab-table-subtitle">Selection rate, Impact Ratio relative to highest-selected eligible group, and subgroup error rates.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="lab-table-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="lab-table-caption">Subgroup fairness metrics computed directly from held-out U.S. Census predictions.</caption>
+                <thead>
+                  <tr>
+                    <th>Subgroup</th>
+                    <th class="num">N</th>
+                    <th class="num">Share %</th>
+                    <th class="num">True Base Rate</th>
+                    <th class="num">Selection Rate</th>
+                    <th class="num">Impact Ratio</th>
+                    <th>EEOC 4/5ths</th>
+                    <th class="num">TPR (Recall)</th>
+                    <th class="num">FPR</th>
+                    <th class="num">F1</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-subgroup-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Model & Mitigation Benchmark -->
+      <section role="tabpanel" id="panel-benchmark" aria-labelledby="tab-benchmark" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Predictive Utility vs. Fairness Mitigation Benchmark</h2>
+                <p class="card-subtitle">All models trained on IL Train (70%, N = 46,910) with SEX and RAC1P excluded; post-processing thresholds fitted strictly on IL Validation (15%).</p>
+              </div>
+              <div class="control-group" style="min-width:220px;">
+                <label for="bench-cohort-select">Benchmark Split</label>
+                <select id="bench-cohort-select">
+                  <option value="il_test">Illinois Held-Out Test (In-Distribution)</option>
+                  <option value="ny_ood">New York ACS (Geographic Shift OOD)</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-box" id="bench-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Complete Model Comparison Table (with 95% Bootstrap CIs &amp; Latency)</h2>
+                <p class="card-subtitle">Comparing naive baseline, standard unaware models, Kamiran–Calders pre-processing reweighing, and validation-fitted group thresholds.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="bench-table-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="bench-table-caption">Model performance, calibration, latency, and EEOC Impact Ratios across Sex, Race, and Intersectional axes.</caption>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th class="num">ROC-AUC (95% CI)</th>
+                    <th class="num">PR-AUC</th>
+                    <th class="num">F1-Score</th>
+                    <th class="num">Brier / ECE</th>
+                    <th class="num">Sex IR</th>
+                    <th class="num">Race IR</th>
+                    <th class="num">Intersec. IR</th>
+                    <th class="num">Train (s)</th>
+                    <th class="num">Infer ms/1k</th>
+                  </tr>
+                </thead>
+                <tbody id="bench-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Validation-Fitted Intersectional Post-Processing Thresholds</h2>
+                <p class="card-subtitle">Group-specific thresholds learned exclusively on IL Validation (N = 10,053) to target EEOC Four-Fifths compliance (≥ 0.85 safety margin on Val) while preserving maximum F1.</p>
+              </div>
+            </div>
+            <div class="threshold-chip-grid" id="postproc-thresholds-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Geographic Shift (IL -> NY) -->
+      <section role="tabpanel" id="panel-shift" aria-labelledby="tab-shift" hidden="until-found">
+        <div class="panel-inner">
+          <div class="callout callout-warn" id="shift-callout"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>In-Distribution (Illinois) Intersectional Impact Ratios</h2>
+                  <p class="card-subtitle">Standard HistGradientBoosting (t = 0.50) vs. Validation-Fitted Fair Thresholds across all 8 Sex × Race cohorts.</p>
+                </div>
+              </div>
+              <div class="chart-box" id="shift-il-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Geographic Shift (New York OOD) Intersectional Impact Ratios</h2>
+                  <p class="card-subtitle">Same frozen IL models evaluated directly on 103,021 New York Census records—testing real-world transferability under NYC Local Law 144.</p>
+                </div>
+              </div>
+              <div class="chart-box" id="shift-ny-chart"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Illinois vs. New York Population &amp; Base-Rate Shift Diagnostics</h2>
+                <p class="card-subtitle">Underlying structural labor-market differences explaining why static pre-deployment audits drift across jurisdictions.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="shift-table-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="shift-table-caption">Intersectional demographic composition, base-rate shift, and EEOC Impact Ratio drift between IL and NY.</caption>
+                <thead>
+                  <tr>
+                    <th>Intersectional Group</th>
+                    <th class="num">IL Share %</th>
+                    <th class="num">NY Share %</th>
+                    <th class="num">IL Base Rate</th>
+                    <th class="num">NY Base Rate</th>
+                    <th class="num">Std HGB IL IR</th>
+                    <th class="num">Std HGB NY IR</th>
+                    <th class="num">Fair-Thresh IL IR</th>
+                    <th class="num">Fair-Thresh NY IR</th>
+                  </tr>
+                </thead>
+                <tbody id="shift-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Proxy Drivers & Calibration -->
+      <section role="tabpanel" id="panel-proxy" aria-labelledby="tab-proxy" hidden="until-found">
+        <div class="panel-inner">
+          <div class="callout">
+            <strong>Why "Fairness Through Unawareness" Fails:</strong> Both <code>SEX</code> and <code>RAC1P</code> were strictly removed prior to preprocessing and model training. Yet every standard ML family violated the EEOC Four-Fifths Rule because high-importance labor-market features (Occupation, Weekly Hours, Education, Age, Marital Status) strongly correlate with protected demographics.
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Permutation Feature Importance (Δ ROC-AUC on IL Test)</h2>
+                  <p class="card-subtitle">Non-sensitive features driving HistGradientBoosting predictions and indirect proxy disparities.</p>
+                </div>
+              </div>
+              <div class="chart-box" id="proxy-imp-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Subgroup Calibration Reliability Diagram</h2>
+                  <p class="card-subtitle">Observed positive rate vs. mean predicted probability across 10 bins (HistGradientBoosting, IL Test).</p>
+                </div>
+                <select id="cal-axis-select" aria-label="Calibration grouping">
+                  <option value="by_race">By Race / Ethnicity</option>
+                  <option value="by_sex">By Sex</option>
+                </select>
+              </div>
+              <div class="chart-box" id="cal-chart"></div>
+              <div class="chart-legend" id="cal-legend"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Empirical Proxy Feature Distribution Across Demographics (IL Test)</h2>
+                <p class="card-subtitle">Observed subgroup differences in the top non-sensitive features explaining indirect demographic reconstruction.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="proxy-table-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="proxy-table-caption">Mean values of top predictive non-sensitive features across Sex and Race cohorts in the held-out Illinois test set.</caption>
+                <thead>
+                  <tr>
+                    <th>Axis</th>
+                    <th>Demographic Subgroup</th>
+                    <th class="num">Mean Hours / Wk</th>
+                    <th class="num">Bachelor's+ %</th>
+                    <th class="num">Mgmt / STEM %</th>
+                    <th class="num">Mean Age</th>
+                  </tr>
+                </thead>
+                <tbody id="proxy-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Live Custom CSV Audit Lab -->
+      <section role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Live Client-Side CSV Fairness Auditor (Zero Server Upload)</h2>
+                <p class="card-subtitle">
+                  Audit any binary classification prediction CSV directly in your browser—100% private client-side computation with instant EEOC Four-Fifths scoring and exportable compliance reports.
+                </p>
+              </div>
+            </div>
+
+            <div class="dropzone" id="csv-dropzone">
+              <div>
+                <strong>Upload a prediction CSV</strong> (must include ground-truth <code>0/1</code> label, predicted probability <code>[0,1]</code>, and at least one group column).
+                <div style="margin-top:0.5rem;">
+                  <input type="file" id="csv-file-input" accept=".csv,text/csv" aria-label="Upload CSV file for fairness audit">
+                </div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary" id="load-sample-csv-btn">Load Real IL Held-Out Sample (2,500 rows)</button>
+              </div>
+            </div>
+
+            <div id="custom-controls-area" hidden style="margin-top:1.1rem;">
+              <div class="controls-grid">
+                <div class="control-group">
+                  <label for="custom-label-col">Ground Truth Column (0/1)</label>
+                  <select id="custom-label-col"></select>
+                </div>
+                <div class="control-group">
+                  <label for="custom-prob-col">Predicted Probability Column</label>
+                  <select id="custom-prob-col"></select>
+                </div>
+                <div class="control-group">
+                  <label for="custom-group-col">Demographic Group Column</label>
+                  <select id="custom-group-col"></select>
+                </div>
+                <div class="control-group">
+                  <label for="custom-threshold-slider">Threshold: <span class="mono" id="custom-threshold-val">0.50</span></label>
+                  <input type="range" id="custom-threshold-slider" min="0.05" max="0.95" step="0.01" value="0.50">
+                </div>
+              </div>
+
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;">
+                <button type="button" class="btn" id="export-json-btn">Download Audit Report (JSON)</button>
+                <button type="button" class="btn" id="export-csv-btn">Download NYC LL144 Table (CSV)</button>
+                <span id="custom-compliance-pill" style="margin-left:auto;"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="custom-results-area" hidden class="panel-inner">
+            <div class="mini-stats" id="custom-mini-stats"></div>
+            <div class="card">
+              <div tabindex="0" role="region" aria-labelledby="custom-table-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="custom-table-caption">Live client-side EEOC Four-Fifths and fairness audit results.</caption>
+                  <thead>
+                    <tr>
+                      <th>Subgroup</th>
+                      <th class="num">N</th>
+                      <th class="num">Share %</th>
+                      <th class="num">Base Rate</th>
+                      <th class="num">Selection Rate</th>
+                      <th class="num">Impact Ratio</th>
+                      <th>EEOC 4/5ths</th>
+                      <th class="num">TPR</th>
+                      <th class="num">FPR</th>
+                      <th class="num">F1</th>
+                    </tr>
+                  </thead>
+                  <tbody id="custom-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <strong>FairAudit</strong> — Built by Dinesh Sai Pappuru • EdD in Computer Science Capstone Portfolio Project, Judson University
+      </div>
+      <div>
+        Data: U.S. Census Bureau 2018 1-Year ACS PUMS (via Folktables, Ding et al., NeurIPS 2021) • 100% Authentic Open Data
+      </div>
+    </footer>
+  </main>
+
+  <!-- Native <dialog> for Methodology & Regulatory Reference -->
+  <dialog id="methodology-dialog" closedby="any" aria-labelledby="methodology-title">
+    <div class="dialog-header">
+      <h1 id="methodology-title">Methodology, Data Provenance &amp; Regulatory Alignment</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-sm" aria-label="Close methodology dialog" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <h3>1. Authentic Open Dataset (Zero Fabricated Data)</h3>
+      <p>
+        All metrics are computed from real U.S. Census Bureau 2018 1-Year American Community Survey (ACS) Public Use Microdata Sample (PUMS) records accessed via <code>folktables</code> (Ding et al., NeurIPS 2021): <strong>67,016</strong> employed adults in <strong>Illinois</strong> (in-distribution Train/Val/Test) and <strong>103,021</strong> employed adults in <strong>New York</strong> (out-of-distribution geographic shift evaluation).
+      </p>
+      <h3>2. Zero-Leakage Machine Learning Protocol</h3>
+      <p>
+        Illinois records are split 70% Train / 15% Validation / 15% Test stratified jointly on outcome × intersectional demographic cell <em>prior</em> to fitting imputers, scalers, or encoders. Both <code>SEX</code> and <code>RAC1P</code> are excluded from model inputs ("fairness through unawareness") and reserved solely for auditing and validation-fitted mitigation.
+      </p>
+      <h3>3. EEOC Four-Fifths Rule &amp; NYC Local Law 144</h3>
+      <p>
+        Under U.S. EEOC Uniform Guidelines (29 CFR § 1607.4D) and New York City Local Law 144 (Title 6 RCNY § 5-302), Automated Employment Decision Tools (AEDTs) must report subgroup selection rates and Impact Ratios across Sex, Race/Ethnicity, and Intersectional (Sex × Race) categories (groups ≥ 2% share). An Impact Ratio below <strong>0.80</strong> signals potential adverse impact.
+      </p>
+      <h3>4. Statistical Fairness Definitions</h3>
+      <ul>
+        <li><strong>Impact Ratio (IR):</strong> <code>SelectionRate(g) / max_j SelectionRate(j)</code> (EEOC compliant when ≥ 0.80).</li>
+        <li><strong>Demographic Parity Diff:</strong> <code>max_g SelectionRate(g) - min_g SelectionRate(g)</code>.</li>
+        <li><strong>Equal Opportunity Diff (TPR Gap):</strong> <code>max_g TPR(g) - min_g TPR(g)</code>.</li>
+        <li><strong>Equalized Odds Diff:</strong> <code>max(TPR Gap, FPR Gap)</code>.</li>
+        <li><strong>Expected Calibration Error (ECE):</strong> Weighted average |observed positive rate − predicted confidence| across 10 probability bins.</li>
+      </ul>
+    </div>
+    <div class="dialog-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary">Done</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

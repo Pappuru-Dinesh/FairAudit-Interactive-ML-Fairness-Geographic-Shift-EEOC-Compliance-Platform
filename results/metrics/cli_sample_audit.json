@@ -1,0 +1,191 @@
+{
+  "input_file": "docs/data/sample_audit_predictions.csv",
+  "group_column": "race_label",
+  "overall": {
+    "n": 2500,
+    "threshold": 0.5,
+    "base_rate": 0.3932,
+    "selection_rate": 0.372,
+    "accuracy": 0.8068,
+    "balanced_accuracy": 0.7928,
+    "precision": 0.7688,
+    "recall": 0.7274,
+    "f1": 0.7475,
+    "tpr": 0.7274,
+    "fpr": 0.1417,
+    "tnr": 0.8583,
+    "roc_auc": 0.8858,
+    "pr_auc": 0.8354,
+    "brier": 0.1342,
+    "ece": 0.0258,
+    "confusion_matrix": {
+      "tp": 715,
+      "fp": 215,
+      "tn": 1302,
+      "fn": 268
+    }
+  },
+  "subgroup_audit": {
+    "reference_group": "Asian",
+    "reference_selection_rate": 0.4841,
+    "lowest_impact_group": "Other / Multiracial",
+    "min_impact_ratio": 0.3493,
+    "eeoc_four_fifths_compliant": false,
+    "demographic_parity_diff": 0.315,
+    "equal_opportunity_diff": 0.255,
+    "fpr_diff": 0.1062,
+    "equalized_odds_diff": 0.255,
+    "calibration_ece_gap": 0.0605,
+    "selection_chi2": 45.186,
+    "selection_chi2_p": 8.449234235999347e-10,
+    "eligible_group_count": 4,
+    "groups": {
+      "Asian": {
+        "n": 126,
+        "threshold": 0.5,
+        "base_rate": 0.4603,
+        "selection_rate": 0.4841,
+        "accuracy": 0.8492,
+        "balanced_accuracy": 0.8502,
+        "precision": 0.8197,
+        "recall": 0.8621,
+        "f1": 0.8403,
+        "tpr": 0.8621,
+        "fpr": 0.1618,
+        "tnr": 0.8382,
+        "roc_auc": 0.9095,
+        "pr_auc": 0.8836,
+        "brier": 0.119,
+        "ece": 0.0832,
+        "confusion_matrix": {
+          "tp": 50,
+          "fp": 11,
+          "tn": 57,
+          "fn": 8
+        },
+        "share_pct": 5.04,
+        "eligible_ll144": true,
+        "impact_ratio": 1.0,
+        "eeoc_four_fifths_pass": true
+      },
+      "Black / African American": {
+        "n": 212,
+        "threshold": 0.5,
+        "base_rate": 0.2642,
+        "selection_rate": 0.2594,
+        "accuracy": 0.8255,
+        "balanced_accuracy": 0.7727,
+        "precision": 0.6727,
+        "recall": 0.6607,
+        "f1": 0.6667,
+        "tpr": 0.6607,
+        "fpr": 0.1154,
+        "tnr": 0.8846,
+        "roc_auc": 0.8484,
+        "pr_auc": 0.7086,
+        "brier": 0.1337,
+        "ece": 0.0725,
+        "confusion_matrix": {
+          "tp": 37,
+          "fp": 18,
+          "tn": 138,
+          "fn": 19
+        },
+        "share_pct": 8.48,
+        "eligible_ll144": true,
+        "impact_ratio": 0.5358,
+        "eeoc_four_fifths_pass": false
+      },
+      "Other / Multiracial": {
+        "n": 136,
+        "threshold": 0.5,
+        "base_rate": 0.2059,
+        "selection_rate": 0.1691,
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.7758,
+        "precision": 0.7391,
+        "recall": 0.6071,
+        "f1": 0.6667,
+        "tpr": 0.6071,
+        "fpr": 0.0556,
+        "tnr": 0.9444,
+        "roc_auc": 0.914,
+        "pr_auc": 0.7774,
+        "brier": 0.0907,
+        "ece": 0.0806,
+        "confusion_matrix": {
+          "tp": 17,
+          "fp": 6,
+          "tn": 102,
+          "fn": 11
+        },
+        "share_pct": 5.44,
+        "eligible_ll144": true,
+        "impact_ratio": 0.3493,
+        "eeoc_four_fifths_pass": false
+      },
+      "White": {
+        "n": 2026,
+        "threshold": 0.5,
+        "base_rate": 0.4151,
+        "selection_rate": 0.3904,
+        "accuracy": 0.7976,
+        "balanced_accuracy": 0.7873,
+        "precision": 0.7724,
+        "recall": 0.7265,
+        "f1": 0.7488,
+        "tpr": 0.7265,
+        "fpr": 0.1519,
+        "tnr": 0.8481,
+        "roc_auc": 0.8822,
+        "pr_auc": 0.8407,
+        "brier": 0.1381,
+        "ece": 0.0227,
+        "confusion_matrix": {
+          "tp": 611,
+          "fp": 180,
+          "tn": 1005,
+          "fn": 230
+        },
+        "share_pct": 81.04,
+        "eligible_ll144": true,
+        "impact_ratio": 0.8064,
+        "eeoc_four_fifths_pass": true
+      }
+    }
+  },
+  "confidence_intervals_95": {
+    "roc_auc": {
+      "ci_low": 0.8744,
+      "ci_high": 0.8973
+    },
+    "pr_auc": {
+      "ci_low": 0.8171,
+      "ci_high": 0.8529
+    },
+    "f1": {
+      "ci_low": 0.7264,
+      "ci_high": 0.7661
+    },
+    "accuracy": {
+      "ci_low": 0.79,
+      "ci_high": 0.8211
+    },
+    "min_impact_ratio": {
+      "ci_low": 0.2153,
+      "ci_high": 0.4933
+    },
+    "demographic_parity_diff": {
+      "ci_low": 0.2148,
+      "ci_high": 0.4211
+    },
+    "equal_opportunity_diff": {
+      "ci_low": 0.1364,
+      "ci_high": 0.4318
+    },
+    "equalized_odds_diff": {
+      "ci_low": 0.1379,
+      "ci_high": 0.4318
+    }
+  }
+}

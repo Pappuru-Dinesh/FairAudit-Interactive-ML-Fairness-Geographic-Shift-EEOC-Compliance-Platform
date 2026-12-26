@@ -1,0 +1,250 @@
+{
+  "source": "U.S. Census Bureau 2018 1-Year ACS PUMS via Folktables (Ding et al., NeurIPS 2021)",
+  "task": "ACSIncome (Binary classification: annual income > $50,000 among employed adults)",
+  "features_all": [
+    "AGEP",
+    "COW",
+    "SCHL",
+    "MAR",
+    "OCCP",
+    "POBP",
+    "RELP",
+    "WKHP",
+    "SEX",
+    "RAC1P"
+  ],
+  "features_modeled_unawareness": [
+    "AGEP",
+    "COW",
+    "SCHL",
+    "MAR",
+    "OCCP",
+    "POBP",
+    "RELP",
+    "WKHP"
+  ],
+  "sensitive_attributes_held_for_audit": [
+    "SEX",
+    "RAC1P"
+  ],
+  "states": {
+    "IL": {
+      "state": "IL",
+      "n_rows": 67016,
+      "n_features_raw": 10,
+      "positive_rate": 0.3935,
+      "positive_count": 26373,
+      "negative_count": 40643,
+      "missing_counts": {
+        "AGEP": 0,
+        "COW": 0,
+        "SCHL": 0,
+        "MAR": 0,
+        "OCCP": 0,
+        "POBP": 0,
+        "RELP": 0,
+        "WKHP": 0,
+        "SEX": 0,
+        "RAC1P": 0
+      },
+      "total_missing": 0,
+      "age_summary": {
+        "min": 17.0,
+        "median": 43.0,
+        "mean": 43.34,
+        "max": 94.0
+      },
+      "hours_summary": {
+        "min": 1.0,
+        "median": 40.0,
+        "mean": 38.31,
+        "max": 99.0
+      },
+      "sex_distribution": {
+        "Female": {
+          "n": 32420,
+          "pct": 48.38,
+          "positive_rate": 0.304
+        },
+        "Male": {
+          "n": 34596,
+          "pct": 51.62,
+          "positive_rate": 0.4774
+        }
+      },
+      "race_distribution": {
+        "Asian": {
+          "n": 3381,
+          "pct": 5.05,
+          "positive_rate": 0.4623
+        },
+        "Black / African American": {
+          "n": 5676,
+          "pct": 8.47,
+          "positive_rate": 0.2636
+        },
+        "Other / Multiracial": {
+          "n": 3658,
+          "pct": 5.46,
+          "positive_rate": 0.2094
+        },
+        "White": {
+          "n": 54301,
+          "pct": 81.03,
+          "positive_rate": 0.4152
+        }
+      },
+      "intersectional_distribution": {
+        "Female | Asian": {
+          "n": 1623,
+          "pct": 2.42,
+          "positive_rate": 0.3857
+        },
+        "Female | Black / African American": {
+          "n": 3183,
+          "pct": 4.75,
+          "positive_rate": 0.2419
+        },
+        "Female | Other / Multiracial": {
+          "n": 1698,
+          "pct": 2.53,
+          "positive_rate": 0.159
+        },
+        "Female | White": {
+          "n": 25916,
+          "pct": 38.67,
+          "positive_rate": 0.316
+        },
+        "Male | Asian": {
+          "n": 1758,
+          "pct": 2.62,
+          "positive_rate": 0.533
+        },
+        "Male | Black / African American": {
+          "n": 2493,
+          "pct": 3.72,
+          "positive_rate": 0.2912
+        },
+        "Male | Other / Multiracial": {
+          "n": 1960,
+          "pct": 2.92,
+          "positive_rate": 0.2531
+        },
+        "Male | White": {
+          "n": 28385,
+          "pct": 42.36,
+          "positive_rate": 0.5058
+        }
+      }
+    },
+    "NY": {
+      "state": "NY",
+      "n_rows": 103021,
+      "n_features_raw": 10,
+      "positive_rate": 0.4147,
+      "positive_count": 42727,
+      "negative_count": 60294,
+      "missing_counts": {
+        "AGEP": 0,
+        "COW": 0,
+        "SCHL": 0,
+        "MAR": 0,
+        "OCCP": 0,
+        "POBP": 0,
+        "RELP": 0,
+        "WKHP": 0,
+        "SEX": 0,
+        "RAC1P": 0
+      },
+      "total_missing": 0,
+      "age_summary": {
+        "min": 17.0,
+        "median": 43.0,
+        "mean": 43.4,
+        "max": 95.0
+      },
+      "hours_summary": {
+        "min": 1.0,
+        "median": 40.0,
+        "mean": 37.69,
+        "max": 99.0
+      },
+      "sex_distribution": {
+        "Female": {
+          "n": 50843,
+          "pct": 49.35,
+          "positive_rate": 0.3569
+        },
+        "Male": {
+          "n": 52178,
+          "pct": 50.65,
+          "positive_rate": 0.4711
+        }
+      },
+      "race_distribution": {
+        "Asian": {
+          "n": 9453,
+          "pct": 9.18,
+          "positive_rate": 0.4067
+        },
+        "Black / African American": {
+          "n": 11647,
+          "pct": 11.31,
+          "positive_rate": 0.3232
+        },
+        "Other / Multiracial": {
+          "n": 8256,
+          "pct": 8.01,
+          "positive_rate": 0.2518
+        },
+        "White": {
+          "n": 73665,
+          "pct": 71.5,
+          "positive_rate": 0.4485
+        }
+      },
+      "intersectional_distribution": {
+        "Female | Asian": {
+          "n": 4574,
+          "pct": 4.44,
+          "positive_rate": 0.385
+        },
+        "Female | Black / African American": {
+          "n": 6498,
+          "pct": 6.31,
+          "positive_rate": 0.3089
+        },
+        "Female | Other / Multiracial": {
+          "n": 4081,
+          "pct": 3.96,
+          "positive_rate": 0.2242
+        },
+        "Female | White": {
+          "n": 35690,
+          "pct": 34.64,
+          "positive_rate": 0.3772
+        },
+        "Male | Asian": {
+          "n": 4879,
+          "pct": 4.74,
+          "positive_rate": 0.4271
+        },
+        "Male | Black / African American": {
+          "n": 5149,
+          "pct": 5.0,
+          "positive_rate": 0.3412
+        },
+        "Male | Other / Multiracial": {
+          "n": 4175,
+          "pct": 4.05,
+          "positive_rate": 0.2788
+        },
+        "Male | White": {
+          "n": 37975,
+          "pct": 36.86,
+          "positive_rate": 0.5155
+        }
+      }
+    }
+  }
+}
