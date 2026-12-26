@@ -59,7 +59,7 @@ Capstone/
 │   ├── 01_fetch_acs_data.py               # Downloads real U.S. Census 2018 ACS PUMS (IL & NY) via folktables
 │   ├── 02_train_and_audit.py              # Zero-leakage ML training, 5-fold CV, mitigation, OOD shift & JSON export
 │   ├── 03_generate_figures.py             # Publication-grade PNG charts
-│   └── 04_build_submission_packet.py      # Generates Capstone submission packet (MD, DOCX, PDF) from verified JSON
+│   └── 04_build_submission_packet.py      # Generates Capstone submission packet (MD & PDF) from verified JSON
 ├── tests/
 │   └── test_fairaudit.py                  # Automated pytest suite
 ├── docs/                                  # GitHub Pages-ready interactive web dashboard (zero external CDNs)
@@ -74,7 +74,6 @@ Capstone/
 │   └── figures/                           # 4 high-resolution empirical figures
 └── submission/
     ├── Capstone_Submission_Packet.md      # Complete Option 2 Capstone submission (Markdown)
-    ├── Capstone_Submission_Packet.docx    # Formatted Microsoft Word submission
     └── Capstone_Submission_Packet.pdf     # Print-ready PDF submission
 ```
 
